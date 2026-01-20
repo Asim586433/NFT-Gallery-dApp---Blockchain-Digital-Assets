@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFT Gallery dApp | Blockchain Digital Assets</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        :root {
+            --primary: #8a2be2;
+            --primary-dark: #6a1cb0;
+            --secondary: #00d4aa;
+            --dark: #0f0b1f;
+            --dark-light: #1a1529;
+            --light: #f5f5ff;
+            --gray: #a0a0c0;
+            --success: #00cc88;
+            --warning: #ffaa00;
+            --danger: #ff5577;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(15, 11, 31, 0.95);
+            border-bottom: 1px solid rgba(138, 43, 226, 0.2);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--light);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .wallet-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .wallet-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .wallet-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(138, 43, 226, 0.4);
+        }
+        
+        .wallet-connected {
+            background-color: var(--dark-light);
+            padding: 10px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(0, 212, 170, 0.3);
+        }
+        
+        .wallet-address {
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        
+        .eth-balance {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 60px 0 40px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.3);
+        }
+        
+        /* Dashboard Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .stat-card {
+            background-color: var(--dark-light);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(138, 43, 226, 0.3);
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(138, 43, 226, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .stat-change {
+            font-size: 0.9rem;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .positive {
+            background-color: rgba(0, 204, 136, 0.1);
+            color: var(--success);
+        }
+        
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        /* NFT Gallery */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 60px 0 30px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.2rem;
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            background-color: var(--dark-light);
+            color: var(--gray);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background-color: rgba(138, 43, 226, 0.2);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .nft-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+        
+        .nft-card {
+            background-color: var(--dark-light);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s;
+        }
+        
+        .nft-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 30px rgba(138, 43, 226, 0.2);
+        }
+        
+        .nft-image {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            background: linear-gradient(45deg, #4a00e0, #8a2be2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .nft-info {
+            padding: 20px;
+        }
+        
+        .nft-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .nft-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .nft-collection {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .nft-price {
+            background-color: rgba(0, 212, 170, 0.1);
+            color: var(--secondary);
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .nft-description {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        .nft-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nft-owner {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .owner-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+        
+        .buy-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .buy-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Smart Contract Interaction */
+        .contract-section {
+            background-color: var(--dark-light);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 60px 0;
+            border: 1px solid rgba(138, 43, 226, 0.2);
+        }
+        
+        .contract-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .contract-header i {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+        
+        .contract-header h3 {
+            font-size: 1.8rem;
+        }
+        
+        .contract-address {
+            font-family: monospace;
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 12px 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .contract-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .contract-action {
+            background-color: rgba(15, 11, 31, 0.7);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .contract-action h4 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .action-input {
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+        
+        .action-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .action-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .action-result {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-family: monospace;
+            display: none;
+        }
+        
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 50px 0 30px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            color: var(--gray);
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            
+            .filter-options {
+                width: 100%;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .contract-section {
+                padding: 25px;
+            }
+            
+            .contract-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.5s;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .notification.error {
+            background-color: var(--danger);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <i class="fas fa-gem"></i>
+                    NFT Gallery
+                </a>
+                
+                <div class="nav-links">
+                    <a href="#" class="active"><i class="fas fa-home"></i> Dashboard</a>
+                    <a href="#"><i class="fas fa-store"></i> Marketplace</a>
+                    <a href="#"><i class="fas fa-palette"></i> Create</a>
+                    <a href="#"><i class="fas fa-chart-line"></i> Analytics</a>
+                    <a href="#"><i class="fas fa-user-friends"></i> Community</a>
+                </div>
+                
+                <div class="wallet-info">
+                    <div class="wallet-connected" id="walletInfo">
+                        <i class="fas fa-wallet"></i>
+                        <div>
+                            <div class="wallet-address">0x1a2b...3c4d</div>
+                            <div class="eth-balance">12.45 ETH</div>
+                        </div>
+                    </div>
+                    <button class="wallet-btn" id="connectWallet">
+                        <i class="fas fa-plug"></i>
+                        Connect Wallet
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Shape the Future of Digital Assets</h1>
+            <p>Discover, collect, and trade extraordinary NFTs on our secure, scalable blockchain platform. Join a forward-thinking community of digital art collectors and creators.</p>
+            
+            <div class="cta-buttons">
+                <button class="btn btn-primary" id="exploreBtn">
+                    <i class="fas fa-compass"></i>
+                    Explore Marketplace
+                </button>
+                <button class="btn btn-secondary" id="createBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    Create NFT
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Dashboard -->
+    <div class="container">
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="stat-change positive">+12.5%</div>
+                </div>
+                <div class="stat-value">24,589</div>
+                <div class="stat-label">Total NFTs Minted</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-change positive">+8.3%</div>
+                </div>
+                <div class="stat-value">8,432</div>
+                <div class="stat-label">Active Collectors</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="stat-change positive">+24.7%</div>
+                </div>
+                <div class="stat-value">1,248.5 ETH</div>
+                <div class="stat-label">Total Volume Traded</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="stat-change positive">+5.2%</div>
+                </div>
+                <div class="stat-value">342</div>
+                <div class="stat-label">Live Auctions</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NFT Gallery -->
+    <div class="container">
+        <div class="section-header">
+            <h2>Featured NFT Collections</h2>
+            <div class="filter-options">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="art">Art</button>
+                <button class="filter-btn" data-filter="collectibles">Collectibles</button>
+                <button class="filter-btn" data-filter="gaming">Gaming</button>
+                <button class="filter-btn" data-filter="photography">Photography</button>
+            </div>
+        </div>
+        
+        <div class="nft-grid" id="nftGrid">
+            <!-- NFT cards will be generated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Smart Contract Interaction -->
+    <div class="container">
+        <div class="contract-section">
+            <div class="contract-header">
+                <i class="fas fa-file-contract"></i>
+                <div>
+                    <h3>Smart Contract Interaction</h3>
+                    <p>Interact directly with the ERC-721 NFT contract</p>
+                </div>
+            </div>
+            
+            <div class="contract-address">
+                <div>
+                    <strong>Contract Address:</strong>
+                    <span id="contractAddress">0x89d24A6b4CcB1B6fAA2625fE562bDD9a23260359</span>
+                </div>
+                <div>
+                    <strong>Standard:</strong> ERC-721
+                </div>
+            </div>
+            
+            <div class="contract-actions">
+                <div class="contract-action">
+                    <h4><i class="fas fa-search"></i> Get NFT Owner</h4>
+                    <p>Enter a token ID to retrieve the current owner address</p>
+                    <input type="number" class="action-input" id="tokenIdInput" placeholder="Enter Token ID (e.g., 42)" min="1" max="10000">
+                    <button class="action-btn" id="getOwnerBtn">Query Owner</button>
+                    <div class="action-result" id="ownerResult"></div>
+                </div>
+                
+                <div class="contract-action">
+                    <h4><i class="fas fa-link"></i> Get Token URI</h4>
+                    <p>Retrieve the metadata URI for a specific token ID</p>
+                    <input type="number" class="action-input" id="tokenIdUriInput" placeholder="Enter Token ID (e.g., 15)" min="1" max="10000">
+                    <button class="action-btn" id="getUriBtn">Get Token URI</button>
+                    <div class="action-result" id="uriResult"></div>
+                </div>
+                
+                <div class="contract-action">
+                    <h4><i class="fas fa-coins"></i> Get Total Supply</h4>
+                    <p>Query the total number of NFTs minted from this contract</p>
+                    <button class="action-btn" id="getSupplyBtn">Get Total Supply</button>
+                    <div class="action-result" id="supplyResult"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>NFT Gallery</h4>
+                    <p>Leading the future of digital assets through secure, scalable NFT services and a vibrant community of creators and collectors.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Marketplace</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">All NFTs</a></li>
+                        <li><a href="#">New Drops</a></li>
+                        <li><a href="#">Top Sellers</a></li>
+                        <li><a href="#">Auctions</a></li>
+                        <li><a href="#">Stats</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Platform Status</a></li>
+                        <li><a href="#">Partners</a></li>
+                        <li><a href="#">Gas-Free Marketplace</a></li>
+                        <li><a href="#">Developer API</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Community</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Discord</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Docs</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 NFT Gallery dApp. All rights reserved. | Built with Solidity, Web3.js, and ERC-721 standards.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Transaction completed successfully!</span>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Dummy NFT Data
+        const nftData = [
+            {
+                id: 1,
+                name: "Cosmic Dream #42",
+                collection: "Astral Artists",
+                description: "A mesmerizing blend of cosmic energy and digital artistry, representing the infinite possibilities of the metaverse.",
+                price: 0.85,
+                imageColor: "#4a00e0",
+                category: "art",
+                owner: "0x8f1a...c3b2"
+            },
+            {
+                id: 2,
+                name: "CryptoPunk #7824",
+                collection: "CryptoPunks",
+                description: "One of the original 10,000 unique collectible characters with proof of ownership stored on the Ethereum blockchain.",
+                price: 42.5,
+                imageColor: "#00d4aa",
+                category: "collectibles",
+                owner: "0x3c9d...a7f1"
+            },
+            {
+                id: 3,
+                name: "Dragon Armor",
+                collection: "MetaDragons",
+                description: "Legendary armor for your MetaDragon avatar, granting +50 defense and fire resistance in the game world.",
+                price: 1.25,
+                imageColor: "#ff5577",
+                category: "gaming",
+                owner: "0x6b2e...f9c8"
+            },
+            {
+                id: 4,
+                name: "Neon Tokyo Nights",
+                collection: "Urban Photographers",
+                description: "Captured in the heart of Shibuya, this photograph embodies the vibrant energy of Tokyo after dark.",
+                price: 0.45,
+                imageColor: "#8a2be2",
+                category: "photography",
+                owner: "0x1a2b...3c4d"
+            },
+            {
+                id: 5,
+                name: "Ethereal Essence #12",
+                collection: "Digital Alchemy",
+                description: "An algorithmic generation representing the fusion of blockchain technology with abstract expressionism.",
+                price: 2.1,
+                imageColor: "#00cc88",
+                category: "art",
+                owner: "0x5f3a...d1b6"
+            },
+            {
+                id: 6,
+                name: "Galactic Emperor",
+                collection: "Space Kings",
+                description: "The ruler of the Andromeda galaxy in digital collectible form. Limited edition of 100.",
+                price: 3.75,
+                imageColor: "#ffaa00",
+                category: "collectibles",
+                owner: "0x9e4c...b7a2"
+            },
+            {
+                id: 7,
+                name: "Shadow Blade",
+                collection: "CryptoLegends",
+                description: "Mythical weapon for your CryptoLegends hero. Unlocks special abilities in the RPG universe.",
+                price: 0.92,
+                imageColor: "#6a1cb0",
+                category: "gaming",
+                owner: "0x2d7f...e4c9"
+            },
+            {
+                id: 8,
+                name: "Arctic Silence",
+                collection: "Nature's Wonders",
+                description: "A breathtaking capture of the Arctic wilderness, showcasing nature's majestic beauty.",
+                price: 0.68,
+                imageColor: "#00a8ff",
+                category: "photography",
+                owner: "0x8c3b...f6d2"
+            }
+        ];
+
+        // Smart Contract Simulation Data
+        const contractData = {
+            totalSupply: 10542,
+            owners: {
+                42: "0x8f1a5b4c9d2e6f3a7b8c9d0e1f2a3b4c5d6e7f8",
+                15: "0x1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0",
+                78: "0x3c9d2e6f3a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1",
+                23: "0x6b2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0"
+            },
+            tokenURIs: {
+                42: "ipfs://QmXc...zt8/42.json",
+                15: "ipfs://QmAb...cd9/15.json",
+                78: "ipfs://QmZy...xwv/78.json",
+                23: "ipfs://QmPo...lkj/23.json"
+            }
+        };
+
+        // DOM Elements
+        const nftGrid = document.getElementById('nftGrid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const connectWalletBtn = document.getElementById('connectWallet');
+        const walletInfo = document.getElementById('walletInfo');
+        const exploreBtn = document.getElementById('exploreBtn');
+        const createBtn = document.getElementById('createBtn');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+        
+        // Contract interaction elements
+        const getOwnerBtn = document.getElementById('getOwnerBtn');
+        const getUriBtn = document.getElementById('getUriBtn');
+        const getSupplyBtn = document.getElementById('getSupplyBtn');
+        const tokenIdInput = document.getElementById('tokenIdInput');
+        const tokenIdUriInput = document.getElementById('tokenIdUriInput');
+        const ownerResult = document.getElementById('ownerResult');
+        const uriResult = document.getElementById('uriResult');
+        const supplyResult = document.getElementById('supplyResult');
+
+        // Initialize NFT Gallery
+        function renderNFTs(filter = 'all') {
+            nftGrid.innerHTML = '';
+            
+            const filteredNFTs = filter === 'all' 
+                ? nftData 
+                : nftData.filter(nft => nft.category === filter);
+            
+            filteredNFTs.forEach(nft => {
+                const nftCard = document.createElement('div');
+                nftCard.className = 'nft-card';
+                nftCard.setAttribute('data-category', nft.category);
+                
+                nftCard.innerHTML = `
+                    <div class="nft-image" style="background: linear-gradient(45deg, ${nft.imageColor}, #8a2be2)">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <div class="nft-info">
+                        <div class="nft-header">
+                            <div>
+                                <div class="nft-name">${nft.name}</div>
+                                <div class="nft-collection">${nft.collection}</div>
+                            </div>
+                            <div class="nft-price">
+                                <i class="fab fa-ethereum"></i>
+                                ${nft.price} ETH
+                            </div>
+                        </div>
+                        <div class="nft-description">${nft.description}</div>
+                        <div class="nft-footer">
+                            <div class="nft-owner">
+                                <div class="owner-avatar">${nft.owner.substring(2, 4)}</div>
+                                <span>${nft.owner}</span>
+                            </div>
+                            <button class="buy-btn" data-id="${nft.id}">
+                                <i class="fas fa-shopping-cart"></i>
+                                Buy Now
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                nftGrid.appendChild(nftCard);
+            });
+            
+            // Add event listeners to buy buttons
+            document.querySelectorAll('.buy-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const nftId = this.getAttribute('data-id');
+                    const nft = nftData.find(item => item.id == nftId);
+                    showNotification(`Purchase initiated for "${nft.name}" for ${nft.price} ETH`);
+                });
+            });
+        }
+
+        // Filter NFTs by category
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Update active filter button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Filter NFTs
+                const filter = this.getAttribute('data-filter');
+                renderNFTs(filter);
+            });
+        });
+
+        // Wallet Connection Simulation
+        let walletConnected = false;
+        
+        connectWalletBtn.addEventListener('click', function() {
+            if (!walletConnected) {
+                // Simulate wallet connection
+                walletConnected = true;
+                this.innerHTML = '<i class="fas fa-check"></i> Connected';
+                this.style.backgroundColor = 'var(--success)';
+                
+                // Show notification
+                showNotification('Wallet connected successfully!');
+                
+                // Update wallet info (in a real app, this would come from Web3)
+                setTimeout(() => {
+                    walletInfo.querySelector('.wallet-address').textContent = '0x8f1a5b4c9d2e6f3a7b8c9d0e1f2a3b4c5d6e7f8';
+                    walletInfo.querySelector('.eth-balance').textContent = '24.8 ETH';
+                }, 500);
+            } else {
+                // Disconnect wallet
+                walletConnected = false;
+                this.innerHTML = '<i class="fas fa-plug"></i> Connect Wallet';
+                this.style.backgroundColor = '';
+                
+                showNotification('Wallet disconnected', true);
+                
+                // Reset wallet info
+                walletInfo.querySelector('.wallet-address').textContent = '0x1a2b...3c4d';
+                walletInfo.querySelector('.eth-balance').textContent = '12.45 ETH';
+            }
+        });
+
+        // Explore and Create buttons
+        exploreBtn.addEventListener('click', function() {
+            showNotification('Redirecting to Marketplace...');
+            // Scroll to NFT gallery
+            document.querySelector('.section-header').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        createBtn.addEventListener('click', function() {
+            showNotification('Opening NFT Creation Studio...');
+        });
+
+        // Smart Contract Interaction Functions
+        getOwnerBtn.addEventListener('click', function() {
+            const tokenId = tokenIdInput.value;
+            if (!tokenId || tokenId < 1) {
+                showNotification('Please enter a valid token ID', true);
+                return;
+            }
+            
+            // Simulate contract call
+            const owner = contractData.owners[tokenId] || '0x0000000000000000000000000000000000000000';
+            ownerResult.textContent = `Owner of Token #${tokenId}: ${owner}`;
+            ownerResult.style.display = 'block';
+            
+            showNotification(`Owner query for token #${tokenId} completed`);
+        });
+        
+        getUriBtn.addEventListener('click', function() {
+            const tokenId = tokenIdUriInput.value;
+            if (!tokenId || tokenId < 1) {
+                showNotification('Please enter a valid token ID', true);
+                return;
+            }
+            
+            // Simulate contract call
+            const uri = contractData.tokenURIs[tokenId] || 'Token does not exist';
+            uriResult.textContent = `Token URI for #${tokenId}: ${uri}`;
+            uriResult.style.display = 'block';
+            
+            showNotification(`Token URI retrieved for token #${tokenId}`);
+        });
+        
+        getSupplyBtn.addEventListener('click', function() {
+            // Simulate contract call
+            supplyResult.textContent = `Total Supply: ${contractData.totalSupply} NFTs`;
+            supplyResult.style.display = 'block';
+            
+            showNotification('Total supply queried successfully');
+        });
+
+        // Notification System
+        function showNotification(message, isError = false) {
+            notificationText.textContent = message;
+            
+            if (isError) {
+                notification.classList.add('error');
+            } else {
+                notification.classList.remove('error');
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Render initial NFTs
+            renderNFTs();
+            
+            // Simulate initial loading
+            setTimeout(() => {
+                showNotification('Welcome to NFT Gallery dApp! Connect your wallet to get started.');
+            }, 1000);
+            
+            // Add some interactivity to stat cards
+            document.querySelectorAll('.stat-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+            
+            // Simulate live data updates
+            setInterval(() => {
+                // Randomly update one stat
+                const statValues = document.querySelectorAll('.stat-value');
+                if (statValues.length > 0) {
+                    const randomStat = Math.floor(Math.random() * statValues.length);
+                    const currentValue = statValues[randomStat].textContent;
+                    const numericValue = parseInt(currentValue.replace(/,/g, ''));
+                    
+                    // Small random change
+                    const change = Math.floor(Math.random() * 20) - 5;
+                    const newValue = Math.max(0, numericValue + change);
+                    
+                    // Format with commas
+                    statValues[randomStat].textContent = newValue.toLocaleString();
+                }
+            }, 10000); // Update every 10 seconds
+        });
+    </script>
+</body>
+</html>
